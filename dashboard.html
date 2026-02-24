@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lead Scoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        select, input[type="checkbox"] {
+            margin-top: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fc;
+        }
+
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .hot { color: red; }
+        .warm { color: orange; }
+        .cold { color: blue; }
+        .low { color: gray; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🤖 Lead Scoring System</h2>
+
+    <label>Lead Source:</label>
+    <select id="source">
+        <option value="">Select</option>
+        <option value="events">Events</option>
+        <option value="call">Call</option>
+        <option value="referral">Referral</option>
+    </select>
+
+    <div class="checkbox-group">
+        <label><input type="checkbox" id="registration"> Registration</label>
+        <label><input type="checkbox" id="demo"> Demo Requested</label>
+        <label><input type="checkbox" id="price"> Price Comparison</label>
+    </div>
+
+    <button onclick="calculateScore()">Calculate Score</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+
+function calculateScore() {
+
+    let score = 0;
+    let reason = "";
+
+    let source = document.getElementById("source").value;
+
+    if (source == "events") {
+        score += 15;
+        reason += "Events +15<br>";
+    }
+
+    if (source == "call") {
+        score += 10;
+        reason += "Call +10<br>";
+    }
+
+    if (source == "referral") {
+        score += 20;
+        reason += "Referral +20<br>";
+    }
+
+    if (document.getElementById("registration").checked) {
+        score += 20;
+        reason += "Registration +20<br>";
+    }
+
+    if (document.getElementById("demo").checked) {
+        score += 25;
+        reason += "Demo Requested +25<br>";
+    }
+
+    if (document.getElementById("price").checked) {
+        score -= 10;
+        reason += "Price Comparison -10<br>";
+    }
+
+    if (score > 100) {
+        score = 100;
+    }
+
+    let category = "";
+    let className = "";
+    let action = "";
+
+    if (score >= 80) {
+        category = "Hot Lead 🔥";
+        className = "hot";
+        action = "Call immediately and close deal.";
+    }
+    else if (score >= 50) {
+        category = "Warm Lead 🌡";
+        className = "warm";
+        action = "Follow up within 24 hours.";
+    }
+    else if (score >= 30) {
+        category = "Cold Lead ❄";
+        className = "cold";
+        action = "Send nurturing emails.";
+    }
+    else {
+        category = "Low Lead 💤";
+        className = "low";
+        action = "Add to general campaign.";
+    }
+
+    document.getElementById("output").innerHTML =
+        "<div class='score " + className + "'>Score: " + score + "</div>" +
+        "<b>Category:</b> " + category + "<br><br>" +
+        "<b>Reason:</b><br>" + reason + "<br>" +
+        "<b>Next Action:</b> " + action;
+}
+
+</script>
+
+</body>
+</html>
